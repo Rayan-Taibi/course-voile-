@@ -18,5 +18,6 @@ class Personne {
     string getTelephone() const;
 
     virtual ~Personne() {}; //destructeur
+    virtual void afficher() const = 0; // méthode virtuelle pure pour afficher
 
 };
