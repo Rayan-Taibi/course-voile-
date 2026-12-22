@@ -1,13 +1,14 @@
 #include "Routeur.hpp"
 #include <string>
 using namespace std;
+#include <iostream>
 
 Routeur::Routeur(string n, string p, string a,
-                 string tel, string h, int nbB)
+                 string tel, string h)
     : Personne(n, p, a, tel)
 {
     this->coursesPrincipales = h;
-    this->nbBateaux = nbB;
+    this->nbBateaux = 0;
 }
 
 string Routeur::GetCoursesPrincipales() const
@@ -25,7 +26,22 @@ int Routeur::GetNbBateaux() const
     return nbBateaux;
 }
 
-void Routeur::SetNbBateaux(int nbBateaux)
-{
-    this->nbBateaux = nbBateaux;
+bool Routeur::peutRouter() const {
+    return  nbBateaux < 3 ;
+}
+void Routeur::incrementerNbBateaux() {
+    if (nbBateaux < 3) {
+        this->nbBateaux++;
+    }
+}
+void Routeur::decrementerNbBateaux() {
+    if (nbBateaux > 0) {
+        this->nbBateaux--;
+    }
+}
+
+void Routeur::afficher() const {
+    cout << "Nom: " << getNom() << endl;
+    cout << "Courses principales: " << GetCoursesPrincipales() << endl;
+    cout << "Nombre de bateaux: " << GetNbBateaux() << endl;
 }
