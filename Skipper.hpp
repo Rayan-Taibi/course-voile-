@@ -1,3 +1,6 @@
+#ifndef SKIPPER_HPP
+#define SKIPPER_HPP
+
 #include "Personne.hpp"
 #include <map>
 using namespace std;
@@ -8,14 +11,16 @@ class Skipper : public Personne {
     string antecedentsMedicaux;
     map<string, int> palmares;
     public:
+     // Initialise un skipper et son information sportive.
      Skipper(string n, string p, string a, string tel, int age, string presentation, string antecedentsMedicaux);
 
-     void ajouterResultat(string course , int classement);
+     // Ajoute ou corrige un classement dans le palmares.
+     void ajouterResultat(string course, int classement);
 
-     // méthode pour  le CV du skipper
+     // Construit le texte du CV du skipper.
      string cv() const;
-     // afficher
-    void afficher() const override;
+     // Affiche les informations du skipper.
+     void afficher() const override;
 
      // Getters
     int getAge() const;
@@ -30,3 +35,5 @@ class Skipper : public Personne {
     void setPalmares(const map<string, int>& palmares);
 
 };
+
+#endif

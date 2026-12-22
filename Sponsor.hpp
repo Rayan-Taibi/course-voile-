@@ -1,3 +1,6 @@
+#ifndef SPONSOR_HPP
+#define SPONSOR_HPP
+
 #include <string>
 using namespace std;
 
@@ -9,8 +12,10 @@ class Sponsor {
 
     public:
     //constructeur
-        Sponsor(string n , string a, string tel, string nc);
-        //getters et setters
+        // Initialise les informations administratives du sponsor.
+        Sponsor(string n, string a, string tel, string nc);
+
+        // Accede aux informations du sponsor.
         string getNom() const;
         string getAdresse() const;
         string getTelephone() const;
@@ -19,6 +24,8 @@ class Sponsor {
         void setAdresse(string a);
         void setTelephone(string tel);
         void setNomContact(string nc);
-        // affichage les infos du sponsor
+        // Affiche les informations du sponsor.
         void afficher() const;
 };
+
+#endif

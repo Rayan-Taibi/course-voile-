@@ -1,4 +1,7 @@
 
+#ifndef PERSONNE_HPP
+#define PERSONNE_HPP
+
 #include <string>
 using namespace std;
 
@@ -11,7 +14,10 @@ class Personne {
 
     // constructeur
     public:
+    // Initialise les informations communes d'une personne.
     Personne(string n, string p, string a, string tel);
+
+    // Retourne ou modifie les informations personnelles.
     string getNom() const;
     string getPrenom() const;
     string getAdresse() const;
@@ -21,7 +27,10 @@ class Personne {
     void setAdresse(string adresse);
     void setTelephone(string telephone);
 
-    virtual ~Personne() {}; //destructeur
-    virtual void afficher() const = 0; // méthode virtuelle pure pour afficher
+    virtual ~Personne() {};
+    // Affiche les informations propres a la personne.
+    virtual void afficher() const = 0;
 
 };
+
+#endif

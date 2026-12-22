@@ -11,7 +11,7 @@ class Categorie;
 class Skipper;
 class Sponsor;
 
-class Bateau {
+class Bateau { // attributs bateau (privés)
     string nom;
     double longueur;
     double largeur;
@@ -25,8 +25,11 @@ class Bateau {
     vector<Sponsor*> sponsors;
 
 public:
+    // Cree un bateau avec ses dimensions et son type de coque.
     Bateau(string nom, double longueur, double largeur, bool multicoque);
-
+    // Libere les affectations du bateau chez les routeurs.
+    ~Bateau();
+   // Getters
     string getNom() const;
     double getLongueur() const;
     double getLargeur() const;
@@ -38,19 +41,20 @@ public:
     Skipper* getSkipper() const;
     const vector<Routeur*>& getRouteurs() const;
     const vector<Sponsor*>& getSponsors() const;
-
+// Setters
     void setNom(string nom);
     bool setLongueur(double longueur);
     bool setLargeur(double largeur);
-    void setMulticoque(bool multicoque);
+    bool setMulticoque(bool multicoque);
     bool setTempsTraversee(double tempsTraversee);
     void effacerTempsTraversee();
     void setAbandon(bool abandon);
     bool setCategorie(Categorie* categorie);
     bool setSkipper(Skipper* skipper);
     bool setRouteurs(const vector<Routeur*>& routeurs);
-    void setSponsors(const vector<Sponsor*>& sponsors);
-
+    bool setSponsors(const vector<Sponsor*>& sponsors);
+// Méthodes
+    // Gere les associations et les informations de course du bateau.
     void ajouterSponsor(Sponsor* sponsor);
     bool affecterSkipper(Skipper* skipper);
     void enregistrerTemps(double temps);

@@ -1,27 +1,37 @@
+#ifndef ROUTEUR_HPP
+#define ROUTEUR_HPP
+
 #include "Personne.hpp"
 #include <string>
+#include <vector>
 using namespace std;
+
+class Bateau;
 
 class Routeur : public Personne{
     string coursesPrincipales;
     int nbBateaux;
+    vector<Bateau*> bateaux;
 
 
 
     public:
-     Routeur(string n, string p, string a, string tel, string h );
+     // Initialise un routeur et son historique de courses.
+     Routeur(string n, string p, string a, string tel, string h);
 
-     // Getters
+     // Accede aux informations propres au routeur.
     string GetCoursesPrincipales() const;
     int GetNbBateaux() const;
-    // Setters
+    // Setter
     void SetCoursesPrincipales(string coursesPrincipales);
-    bool SetNbBateaux(int nbBateaux);
     
     // definir les méthodes pour gérer le nombre de bateaux
     bool peutRouter() const;
-    void incrementerNbBateaux();
-    void decrementerNbBateaux();
+    bool incrementerNbBateaux(Bateau* bateau);
+    bool decrementerNbBateaux(Bateau* bateau);
 
-    void afficher() const override; 
+    // Affiche les informations du routeur.
+    void afficher() const override;
 };
+
+#endif
