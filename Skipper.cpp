@@ -29,6 +29,11 @@ string Skipper::getAntecedentsMedicaux() const
     return antecedentsMedicaux;
 }
 
+const map<string, int>& Skipper::getPalmares() const
+{
+    return palmares;
+}
+
 void Skipper::setAge(int age)
 {
     this->age = age;
@@ -44,13 +49,18 @@ void Skipper::setAntecedentsMedicaux(string antecedentsMedicaux)
     this->antecedentsMedicaux = antecedentsMedicaux;
 }
 
-string Skipper::cv(){
+void Skipper::setPalmares(const map<string, int>& palmares)
+{
+    this->palmares = palmares;
+}
+
+string Skipper::cv() const {
    string cv;
     for (auto it = palmares.begin(); it != palmares.end(); ++it) { // Parcourir le palmarès
         //ajouter les infos de chaque course au CV
         cv += "Course: " + it->first + " "; // ajoute le premier élément
         if (it->second == 0) {
-            cv += "abandon";
+            cv += "abandon\n";
         }
         else {
             cv += ", Classement: " + to_string(it->second);

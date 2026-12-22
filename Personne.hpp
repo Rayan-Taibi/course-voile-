@@ -16,6 +16,10 @@ class Personne {
     string getPrenom() const;
     string getAdresse() const;
     string getTelephone() const;
+    void setNom(string nom);
+    void setPrenom(string prenom);
+    void setAdresse(string adresse);
+    void setTelephone(string telephone);
 
     virtual ~Personne() {}; //destructeur
     virtual void afficher() const = 0; // méthode virtuelle pure pour afficher

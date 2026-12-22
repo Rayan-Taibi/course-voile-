@@ -16,6 +16,7 @@ class Routeur : public Personne{
     int GetNbBateaux() const;
     // Setters
     void SetCoursesPrincipales(string coursesPrincipales);
+    bool SetNbBateaux(int nbBateaux);
     
     // definir les méthodes pour gérer le nombre de bateaux
     bool peutRouter() const;

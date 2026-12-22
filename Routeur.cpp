@@ -26,6 +26,16 @@ int Routeur::GetNbBateaux() const
     return nbBateaux;
 }
 
+bool Routeur::SetNbBateaux(int nbBateaux)
+{
+    if (nbBateaux < 0 || nbBateaux > 3) {
+        return false;
+    }
+
+    this->nbBateaux = nbBateaux;
+    return true;
+}
+
 bool Routeur::peutRouter() const {
     return  nbBateaux < 3 ;
 }

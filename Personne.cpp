@@ -19,4 +19,16 @@ Personne::Personne(string n, string p, string a, string tel)
     string Personne::getTelephone() const {
         return telephone;
     }
+    void Personne::setNom(string nom) {
+        this->nom = nom;
+    }
+    void Personne::setPrenom(string prenom) {
+        this->prenom = prenom;
+    }
+    void Personne::setAdresse(string adresse) {
+        this->adresse = adresse;
+    }
+    void Personne::setTelephone(string telephone) {
+        this->telephone = telephone;
+    }
 
