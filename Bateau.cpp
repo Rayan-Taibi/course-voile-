@@ -145,13 +145,13 @@ bool Bateau::setRouteurs(const vector<Routeur*>& routeurs) {
 
     for (Routeur* routeur : this->routeurs) {
         if (find(routeursUniques.begin(), routeursUniques.end(), routeur) == routeursUniques.end()) {
-            routeur->retirerBateau();
+            routeur->decrementerNbBateaux();
         }
     }
 
     for (Routeur* routeur : routeursUniques) {
         if (find(this->routeurs.begin(), this->routeurs.end(), routeur) == this->routeurs.end()) {
-            routeur->ajouterBateau();
+            routeur->incrementerNbBateaux();
         }
     }
 

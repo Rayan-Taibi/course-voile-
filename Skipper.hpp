@@ -21,10 +21,12 @@ class Skipper : public Personne {
     int getAge() const;
     string getPresentation() const;
     string getAntecedentsMedicaux() const;
+    const map<string, int>& getPalmares() const;
     
     // Setters
     void setAge(int age);
     void setPresentation(string presentation);
     void setAntecedentsMedicaux(string antecedentsMedicaux);
+    void setPalmares(const map<string, int>& palmares);
 
 };

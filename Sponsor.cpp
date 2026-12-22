@@ -1,6 +1,8 @@
 #include "Sponsor.hpp"
 #include <iostream>
 
+using namespace std;
+
 Sponsor::Sponsor(string n, string a, string tel, string nc) {
     this->nom = n;
     this->adresse = a;
@@ -41,8 +43,8 @@ void Sponsor::setNomContact(string nc) {
 }
 
 void Sponsor::afficher() const {
-    std::cout << "Nom: " << nom << std::endl;
-    std::cout << "Adresse: " << adresse << std::endl;
-    std::cout << "Téléphone: " << telephone << std::endl;
-    std::cout << "Nom du contact: " << nomContact << std::endl;
+    cout << "Nom: " << nom << endl;
+    cout << "Adresse: " << adresse << endl;
+    cout << "Téléphone: " << telephone << endl;
+    cout << "Nom du contact: " << nomContact << endl;
 }
