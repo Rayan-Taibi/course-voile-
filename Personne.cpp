@@ -1,4 +1,4 @@
-#include "Personne.h"
+#include "Personne.hpp"
 
 Personne::Personne(string n, string p, string a, string tel)
     : nom(n), prenom(p), adresse(a), telephone(tel) {

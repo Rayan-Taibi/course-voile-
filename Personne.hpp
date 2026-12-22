@@ -8,7 +8,8 @@ class Personne {
         string prenom;
         string adresse;
         string telephone;
-    
+
+    // constructeur
     public:
     Personne(string n, string p, string a, string tel);
     string getNom() const;
